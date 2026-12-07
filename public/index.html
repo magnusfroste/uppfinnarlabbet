@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Uppfinnarlabbet – från behov till färdig lösning, teknik åk 4–6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-07">
+<meta name="description" content="Teknikutvecklingens fem faser för åk 4–6: identifiera behov, undersöka, föreslå lösningar, konstruera och pröva. Barnet lägger Kottens steg i rätt ordning, från trasig mugg till fågelbord och hopfällbar pall. Stegen läses upp med förinspelad röst.">
+<meta name="theme-color" content="#FBF3EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Uppfinnarlabbet</h1>
+    <p class="starttext">En uppfinning blir inte bra av en slump. Kotten arbetar i samma ordning varje gång: först märker han att något inte fungerar, sedan tar han reda på mer, ritar förslag, bygger och provar. I den här appen ligger Kottens steg blandade. Läs eller lyssna på berättelsen och tryck på stegen i rätt ordning – då fylls ledet från behov till prov. Nivå 1 har tre steg, nivå 2 fyra och nivå 3 fem, där Kotten också ritar flera förslag innan han bygger. Ett fel kostar inget: du får en ledtråd, och efter två försök pulserar rätt steg.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 4–6, teknik. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, teknik åk 4–6:</strong> ”Teknikutvecklingsarbetets olika faser: identifiering av behov, undersökning, förslag till lösningar, konstruktion och utprövning.” (TK.4-6.3.1)</p>
+      <p>Appen tränar kunskapskravet genom att låta eleven återskapa arbetsgången i femton små uppfinningar: en mugg som spricker, en stol som vickar, ett fågelbord, en regnstövel. Nivå 1 har tre faser (behov, konstruktion, utprövning), nivå 2 lägger till undersökning och nivå 3 hela kedjan med förslag före bygge. Faserna visas som en rad symboler – öga, förstoringsglas, penna, skiftnyckel, bock – och eleven ser hur många steg som återstår. Fel svar ger en ledtråd som pekar på ordningen, aldrig ett straff.</p>
+      <p>Allt ritas i koden: inga foton, inga figurer från andra. Varje mening finns både skriven och förinspelad, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
+      <p class="rost">Röst: omni (Shipholms rösttjänst, CC BY-NC). Sakkunnig grund: Skolverkets kursplan i teknik och boken om teknikutvecklingens arbetsgång som den beskrivs i Lgr22.</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-07</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Tre steg</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="scen">
+    <svg id="fas" viewBox="0 0 500 120" role="img" aria-label="Faserna: behov med ett öga, undersökning med förstoringsglas, förslag med penna, konstruktion med skiftnyckel och utprövning med bock"></svg>
+    <div id="kotte" aria-hidden="true"></div>
+  </div>
+  <ol id="spar" aria-label="Stegen i rätt ordning"></ol>
+  <div id="bricka" role="group" aria-label="Blandade steg"></div>
+  <p id="svarText" aria-live="polite"></p>
+  <div id="nastarad"><button id="nasta" type="button" hidden>Nästa uppfinning ▶</button></div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button" aria-label="Fortsätt">▶</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
